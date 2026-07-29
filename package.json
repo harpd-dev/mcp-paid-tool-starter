@@ -1,0 +1,27 @@
+{
+  "name": "@harpd/mcp-paid-tool-starter",
+  "version": "0.1.0",
+  "description": "Starter SDK for building MCP tools that require payment before they run. definePaidTool + enforcePayment + runPaidTool. Zero runtime deps.",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "types": "src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js",
+      "require": "./src/index.js"
+    }
+  },
+  "files": ["src", "starter"],
+  "keywords": ["mcp", "model-context-protocol", "paid-tool", "agent-commerce", "x402", "harpd"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/harpd-dev/mcp-paid-tool-starter.git"
+  },
+  "homepage": "https://harpd.com/docs/mcp-paid-tool",
+  "bugs": {
+    "url": "https://github.com/harpd-dev/mcp-paid-tool-starter/issues"
+  }
+}
