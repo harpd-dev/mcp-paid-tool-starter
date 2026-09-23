@@ -2,6 +2,15 @@
 
 export const STARTER_VERSION: string
 
+export function xnoToRaw(xno: string): string
+
+export function verifyNanoPayment(args: {
+  payment?: { hash?: string; amountXno?: string | number; amountRaw?: string }
+  price?: { usd: number }
+  rpcUrl?: string
+  fetchImpl?: (url: string, init?: object) => Promise<{ json: () => Promise<any> }>
+}): Promise<boolean>
+
 export interface Price {
   usd: number
   asset: string | null

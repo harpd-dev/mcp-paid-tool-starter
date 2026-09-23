@@ -68,6 +68,40 @@ import { enforcePayment } from '@harpd/mcp-paid-tool-starter'
 const decision = enforcePayment({ tool: weatherTool, payment, verify: myX402Verifier })
 ```
 
+## Verify a settlement on Nano (XNO) — receive-only, keyless
+
+Nano (XNO) is a settlement network where the usual x402 facilitator/signer/gas
+setup disappears: a send is a settled block on-chain, verified in ~1s with zero
+fee by reading it from any public Nano node. `verifyNanoPayment` fills the
+`verify(payment)` hook with exactly that — a keyless on-chain check, no private
+key ever in your server.
+
+```ts
+import { verifyNanoPayment } from '@harpd/mcp-paid-tool-starter'
+
+const result = await runPaidTool({
+  tool: weatherTool,
+  args: request.params.arguments,
+  payment: request.payment ?? null,
+  verify: async (p) => verifyNanoPayment({
+    // the client pins the exact XNO amount at quote time
+    payment: { hash: p.hash, amountRaw: p.amountRaw },
+  }),
+})
+```
+
+`verifyNanoPayment` calls a public Nano node (`rpc.nano.to` by default,
+override with `rpcUrl`) with a `block_info` request for the payment hash and
+returns `true` only when the block is confirmed and its raw amount is at least
+the expected amount. It **fails closed**: an RPC error, an unknown block, an
+unconfirmed block, a missing hash/amount, or a short amount all return `false`
+— it never trusts the client's claimed amount, only the node's settled amount.
+Utility `xnoToRaw('0.01')` converts decimal XNO to the 30-decimal raw string.
+
+```bash
+npm test            # network-free: node --test test/
+```
+
 ## Run the starter example
 
 ```bash
