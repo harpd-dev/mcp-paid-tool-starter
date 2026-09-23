@@ -14,7 +14,11 @@
     }
   },
   "files": ["src", "starter"],
-  "keywords": ["mcp", "model-context-protocol", "paid-tool", "agent-commerce", "x402", "harpd"],
+  "scripts": {
+    "test": "node --test test/",
+    "example": "node starter/paid-tool-example.mjs"
+  },
+  "keywords": ["mcp", "model-context-protocol", "paid-tool", "agent-commerce", "x402", "nano", "xno", "harpd"],
   "license": "MIT",
   "repository": {
     "type": "git",

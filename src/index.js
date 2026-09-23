@@ -8,6 +8,8 @@
 
 export const STARTER_VERSION = '0.1.0'
 
+export { xnoToRaw, verifyNanoPayment } from './nano.js'
+
 export function definePaidTool(spec) {
   if (!spec || typeof spec !== 'object') throw new Error('definePaidTool: spec is required')
   if (!spec.name) throw new Error('definePaidTool: spec.name is required')
